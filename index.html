@@ -23,6 +23,17 @@ body { margin: 0; height: 100dvh; background: #000; display: grid; place-items: 
 canvas { width: min(100vw, 56.25dvh); height: auto; display: block }
 </style>
 <body>
+  
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("App is ready!"))
+      .catch(error => console.error("Service worker error:", error));
+  });
+}
+</script>
+  
 <script type="module">
 // ===== CHANGE THIS =====
 const NAME = "Mikha"; // her name, it will appear among the words
